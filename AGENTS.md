@@ -1,20 +1,22 @@
-This repo is a curated set of agent skills for people who work with developers: DevRel, DX engineering, docs, partnerships, customer engineering, sales engineering and support. [`SCOPE.md`](./SCOPE.md) says what belongs here.
+Agent skills for people who work with developers: DevRel, DX engineering, docs, partnerships, customer engineering, sales engineering and support. [`SCOPE.md`](./SCOPE.md) holds the bar a skill clears to belong here and the limit on promoted skills.
 
-Skills live in two places under `skills/`:
+Every skill folder sits at one of two paths, which record lifecycle only:
 
-- `skills/<name>/`: **promoted**. Shipped, listed in `README.md`, at most 12.
-- `skills/in-progress/<name>/`: drafts. Public on purpose, but every draft sets `metadata.internal: true` so `npx skills` hides it by default.
+- `skills/<name>/`: **promoted**. Shipped and listed in `README.md`.
+- `skills/in-progress/<name>/`: **draft**. Public, and hidden from `npx skills` by `metadata.internal: "true"`.
 
-Nothing else goes under `skills/`. Folders show lifecycle, never topic or role. Private skills go in the gitignored `personal/` folder and are never committed, even as drafts.
+Skills with private detail (your voice, contacts, company specifics) live in the gitignored `personal/` folder; `in-progress/` is public on GitHub.
 
-One skill is one recurring task that spans roles. Put role differences in the skill's `references/<role>.md`; add a new skill only when the process differs, not the audience. [ADR 0001](./.agents/adr/0001-organise-by-task-not-role.md) records why.
+When writing or editing a skill, use the `writing-for-agents` skill for the craft (install it with `npx skills add mattpocock/skills --skill writing-for-agents` if it is missing), then read [`.agents/writing-skills.md`](./.agents/writing-skills.md) for this repo's conventions.
 
-When creating or editing a skill, read [`.agents/writing-skills.md`](./.agents/writing-skills.md).
+When editing `AGENTS.md` or any doc under `.agents/`, use the `writing-for-agents` skill.
 
 When promoting, retiring or renaming a skill, follow [`.agents/promoting.md`](./.agents/promoting.md).
 
-Run `npm run check` after touching anything under `skills/` or the README role map. CI runs the same check.
+When recording or editing an ADR, use the `domain-modeling` skill's ADR format (install it with `npx skills add mattpocock/skills --skill domain-modeling` if it is missing). ADRs here live in `.agents/adr/`; a reversed decision gets a new ADR and the old one is deleted.
 
-A rejected idea gets one file in [`.out-of-scope/`](./.out-of-scope/) saying what was proposed and why it was turned down. Read those before proposing a new skill.
+Prose anywhere in this repo uses no em-dashes: rewrite the sentence with a comma, colon, period, parentheses or a conjunction, whichever it actually wants.
 
-Skill ideas are tracked as GitHub issues labelled `skill-idea`, not as files in the repo.
+`npm run check` validates every skill and the README role map; run it after touching `skills/` or `README.md`. CI runs it too.
+
+Rejected ideas each get one file in [`.out-of-scope/`](./.out-of-scope/) saying what was proposed and why it was turned down. Read them before proposing a new skill. Skill ideas go in GitHub issues labelled `skill-idea`.

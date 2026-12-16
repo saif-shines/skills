@@ -1,19 +1,7 @@
-# 0001: Organise skills by task, not by role
+# Organise skills by task, not by role
 
-## Context
+The audience spans many roles (DevRel, DX engineering, docs, partnerships, customer engineering, sales engineering, support), and a folder or skill per role would multiply near-duplicate skills in a repo meant to stay small. So a skill is one recurring task that spans roles, role differences live in the skill's `references/<role>.md`, folders under `skills/` record lifecycle only, and roles are `metadata.roles` set on promotion, from which the README role map is generated.
 
-The audience spans many roles: DevRel, DX engineering, docs, partnerships, customer engineering, sales engineering and support. A folder or skill per role would multiply buckets and near-duplicate skills, and the repo is meant to stay small.
+## Considered Options
 
-## Decision
-
-- A skill is one recurring task that spans roles. Role differences live in `references/<role>.md` inside the skill.
-- A new skill is added only when the process differs, not when the audience does.
-- Folders under `skills/` show lifecycle only: promoted (`skills/<name>/`) or draft (`skills/in-progress/<name>/`).
-- Roles are frontmatter metadata (`metadata.roles`), set on promotion. The README role map is generated from it.
-- At most 12 promoted skills.
-
-## Consequences
-
-- A new role means a new README section and some reference files, not new folders or skills.
-- Names have to work across roles, so each name must pass the three-role test.
-- Moving a skill between draft and promoted is a folder move, which changes its path but not its install name.
+- **A bucket folder per role or topic**, as mattpocock/skills does with `engineering/` and `productivity/`: rejected because a new role would mean a new bucket and copies of the same task per role.

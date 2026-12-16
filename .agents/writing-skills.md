@@ -1,73 +1,54 @@
-# Writing a skill
+# Writing a skill in this repo
 
-How to turn something you do for developers into a skill that is really helpful. This guide is the author's own; the outline is fixed, and the sections marked _TODO_ are to be filled from experience.
+This repo's conventions for a skill. The craft of writing for agents (context pointers, the information hierarchy, completion criteria, leading words, pruning) lives in the `writing-for-agents` skill; this file covers only what is specific to here.
 
-## 1. When a task deserves a skill
+## 1. Check the bar
 
-Check all three before drafting (the same bar as [`SCOPE.md`](../SCOPE.md)):
+A skill starts only when the task clears the bar in [`SCOPE.md`](../SCOPE.md#the-bar), and two more tests:
 
-- It recurs, across more than one role.
-- Its process differs from every existing skill. If only the audience differs, add `references/<role>.md` to the existing skill instead.
-- You have done it yourself, recently.
-
-_TODO: signals from experience that a task is worth a skill, and signals that it is not._
+- **Composition.** When the behaviour composes from existing skills, it belongs in a prompt or a `personal/` skill, and the repo stays as it is.
+- **Audience.** When only the audience differs from an existing skill, it becomes a role reference file in that skill (section 4).
 
 ## 2. Capture from a real task
 
-Write the draft right after doing the task, while the details are fresh:
+Write the capture right after doing the task, while the details are fresh. It is complete when it holds all four:
 
 1. The steps you actually took, in order.
 2. The judgement calls: where you chose between options, and what decided it.
-3. What a bad version looks like: the mistakes a newcomer or a generic agent would make.
-4. What you needed to know first (context, inputs) before you could start.
+3. What a bad version looks like: what a newcomer or a generic agent would produce.
+4. The context you needed before you could start.
 
-Draft from those notes into `skills/in-progress/<name>/SKILL.md`. Link the `skill-idea` issue it came from, if there is one.
+Draft from the capture into `skills/in-progress/<name>/SKILL.md`, and link the `skill-idea` issue it came from, if there is one.
 
-_TODO: your own capture template or example._
+## 3. Choose invocation
 
-## 3. Write SKILL.md
+Read the invocation section of the `writing-for-agents` skill's `SKILL-MECHANICS.md`. This repo's default:
 
-### Frontmatter
+- **Model-invoked** when the task shows up inside ordinary requests ("reply to this partner", "draft a follow-up after the demo"). Most skills here are this kind. The description is the trigger: what the skill does, then each role's own phrasing for the task ("partner intro email", "support reply", "follow-up after a demo"), one phrase per distinct case.
+- **User-invoked** (`disable-model-invocation: true`) when the human starts the task deliberately, such as a multi-step procedure. The description becomes a one-line summary for humans.
 
-```yaml
----
-name: write-to-a-developer        # must equal the folder name
-description: >-
-  What it does, then when to use it, then the words each role uses for it.
-metadata:
-  internal: "true"                # drafts only; removed on promotion
-  roles: "partnerships,support"   # set on promotion, see proposed-roles.md
----
-```
+## 4. Disclose role differences
 
-- `name`: lowercase letters, digits and single hyphens, at most 64 characters, equal to the folder name.
-- `description`: at most 1024 characters, third person. It is what the agent matches requests against, so include each role's own phrasing ("partner intro email", "support reply", "follow-up after a demo").
+Apply the branching test across roles: inline in `SKILL.md` what every role needs, and disclose what only one role reaches into `references/<role>.md`, using the labels in [`proposed-roles.md`](./proposed-roles.md). Point to each file with the condition for reading it ("When the reader is a partner, read `references/partnerships.md`").
 
-### Body
+Code goes in `scripts/` and carries an MIT header; reusable files go in `assets/`.
 
-- Keep it under 500 lines. Write steps the agent follows the same way every run.
-- Put role-specific detail in `references/<role>.md` and point to it with the condition for reading it ("When the reader is a partner, read `references/partnerships.md`").
-- Link reference files one level deep only; no reference that points to another reference.
-- Put reusable files in `assets/`, and code in `scripts/` (scripts carry an MIT header).
+A skill that dispatches a subagent says to start it with a fresh context window: some harnesses fork the parent conversation by default, and a fork inherits the context the subagent was meant to escape.
 
-_TODO: your principles for skill prose: tone, how much to explain, how to describe judgement calls._
+## 5. Name it
 
-## 4. Name it
+Name the skill with a plain verb and a concrete object, in words every role uses for the task: `build-a-demo`, `explain-to-developers`. Then run the **three-role test**: a support engineer, a partnerships manager and a sales engineer each guess what it does from the name alone. A name that fails gets renamed, and the role-specific vocabulary moves into the description.
 
-- A plain verb and a concrete object: `build-a-demo`, `explain-to-developers`.
-- Avoid words that mean different things across roles: outreach, enablement, advocacy, GTM, nurture, campaign.
-- **Three-role test:** would a support engineer, a partnerships manager and a sales engineer each guess what it does from the name alone? If not, rename it.
+## 6. Write evals.md
 
-## 5. Write evals.md
-
-Every skill has `evals.md` next to `SKILL.md` with 2 to 3 scenarios:
+`evals.md` sits next to `SKILL.md` with 2 to 3 scenarios, each from a different role:
 
 ```markdown
 ## Scenario: <short title>
 
 **Prompt:** what a user would actually type.
 
-**Good output:** what it must do, and what it must not do.
+**Good output:** the checkable properties a good result has.
 ```
 
-Pick scenarios from different roles. Run each by hand before promoting, and again after any change that alters behaviour.
+Run each scenario by hand before promotion, and again after any change that alters behaviour. A scenario passes when the output has every property listed.

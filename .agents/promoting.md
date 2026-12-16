@@ -2,26 +2,26 @@
 
 ## Promote
 
-A draft in `skills/in-progress/<name>/` is promoted when it clears the bar:
+A draft is ready when all three hold:
 
-1. Used on at least 3 real tasks.
-2. `evals.md` has 2 to 3 scenarios, and each passes when run by hand.
-3. The name passes the three-role test in [`writing-skills.md`](./writing-skills.md#4-name-it).
+1. It has been used on at least 3 real tasks.
+2. Every scenario in its `evals.md` passes when run by hand.
+3. Its name passes the three-role test in [`writing-skills.md`](./writing-skills.md#5-name-it).
 
 Then:
 
-1. Check the count: promoted skills stay at 12 or fewer. If the limit is reached, retire or merge one first.
-2. Confirm roles: set `metadata.roles` to a comma-separated list. Use labels from [`proposed-roles.md`](./proposed-roles.md); if you need a new one, add it there first.
+1. Make room if needed: the limit is in [`SCOPE.md`](../SCOPE.md#the-limit), and `npm run check` fails past it.
+2. Set `metadata.roles` to a comma-separated list of labels from [`proposed-roles.md`](./proposed-roles.md), adding a label there first if it is new.
 3. Remove `metadata.internal` from the frontmatter.
 4. `git mv skills/in-progress/<name> skills/<name>`.
 5. Add the skill to the README catalog, linking its name to `skills/<name>/SKILL.md`.
-6. Run `npm run roles` to regenerate the README role map, then `npm run check`.
+6. Run `npm run roles`, then `npm run check`. Promotion is done when the check passes.
 7. Add a line to `CHANGELOG.md` and tag a new minor version.
 
 ## Retire
 
-Delete the folder. Remove it from the README catalog and regenerate the role map. In `CHANGELOG.md`, say what replaces it, if anything. Tag a new major version, since people who installed it lose it.
+Delete the folder, remove it from the README catalog, and run `npm run roles`. In `CHANGELOG.md`, name what replaces it, if anything. Tag a new major version, since people who installed it lose it.
 
 ## Rename
 
-A rename breaks anyone who installs by name, so treat it like retiring: update the README, regenerate the role map, note the old and new name in `CHANGELOG.md`, and tag a new major version.
+A rename breaks installs by name, so it follows the retire steps: update the README, run `npm run roles`, record the old and new name in `CHANGELOG.md`, and tag a new major version.
