@@ -1,0 +1,10 @@
+# Third-party skills installed locally (not part of this package)
+.agents/skills/
+.claude/skills/
+.grok/skills/
+skills-lock.json
+
+# Private skills: never published
+personal/
+
+node_modules/

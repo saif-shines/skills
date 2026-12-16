@@ -1,0 +1,12 @@
+{
+  "name": "saif-shines-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/skills.mjs check",
+    "roles": "node scripts/skills.mjs roles"
+  },
+  "devDependencies": {
+    "yaml": "^2.6.0"
+  }
+}
