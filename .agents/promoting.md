@@ -1,5 +1,15 @@
 # Promoting, retiring and renaming skills
 
+## Test a draft
+
+A draft's `metadata.internal: "true"` keeps it out of default discovery, so `--all` and the picker install promoted skills only. Install a draft by its exact name:
+
+```sh
+npx skills add saif-shines/skills --skill <name>
+```
+
+To see every draft in the picker, set `INSTALL_INTERNAL_SKILLS=1` or pass `--include-internal`. A wildcard such as `--skill '*'` matches promoted skills only.
+
 ## Promote
 
 A draft is ready when all three hold:
