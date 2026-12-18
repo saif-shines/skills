@@ -20,6 +20,8 @@ Write the capture right after doing the task, while the details are fresh. It is
 
 Draft from the capture into `skills/in-progress/<name>/SKILL.md`, and link the `skill-idea` issue it came from, if there is one.
 
+**Named tools.** Whenever the capture or the draft names a specific tool or vendor (shields.io for badges, say), search with Exa for its current alternatives before the name goes into the skill. Compare at least two against the task the skill does, then recommend one to the user with the reason it wins, or say which to try first when the evidence is thin. The skill names the tool the user picks, and its reason sits beside it.
+
 ## 3. Choose invocation
 
 Read the invocation section of the `writing-for-agents` skill's `SKILL-MECHANICS.md`. This repo's default:
