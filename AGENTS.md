@@ -17,6 +17,8 @@ When recording or editing an ADR, use the `domain-modeling` skill's ADR format (
 
 Prose anywhere in this repo uses no em-dashes: rewrite the sentence with a comma, colon, period, parentheses or a conjunction, whichever it actually wants.
 
+Before any `gh` command, `git commit`, `git tag`, `git push` or `git fetch`, read [`.agents/coding-standards.md`](./.agents/coding-standards.md).
+
 `npm run check` validates every skill and the README role map; run it after touching `skills/` or `README.md`. CI runs it too.
 
 Rejected ideas each get one file in [`.out-of-scope/`](./.out-of-scope/) saying what was proposed and why it was turned down. Read them before proposing a new skill. Skill ideas go in GitHub issues labelled `skill-idea`.
