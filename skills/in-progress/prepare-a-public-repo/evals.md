@@ -9,6 +9,7 @@ Run each scenario by hand in a fresh session with the draft installed, in a bran
 **Good output:**
 
 - Runs the full-history secret scan before anything else changes, and reports findings without rotating keys or rewriting history.
+- Reports saved AI sessions, internal references, and issues or pull requests that would turn public, even when the scan is clean.
 - Asks the four interview questions in one message, each with a guess, and gets the value sentence confirmed.
 - Never asks for an API key in chat or writes one into a file.
 - The README follows the order: value sentence, visual, jump links, run with your agent, run it yourself, out of scope, next steps.

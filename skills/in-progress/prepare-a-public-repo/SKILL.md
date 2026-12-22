@@ -60,11 +60,15 @@ npx -y betterleaks git . --redact
 
 Without Node, use `uvx --from betterleaks-cli betterleaks git . --redact`. Without Node or uv, use `docker run --rm -v "$PWD:/pwd" trufflesecurity/trufflehog:latest git file:///pwd --results=verified,unknown`. Betterleaks is the default because it is MIT licensed, scans offline and needs no install; TruffleHog is the fallback because its Docker image needs nothing else on the machine.
 
-`--validate` tells a live key from a dead one, but sends each key it finds to its provider: add it only when the user says yes. Scanners miss internal references, so also search the files and history for company-internal hostnames, internal URLs and ticket links.
+`--validate` tells a live key from a dead one, but sends each key it finds to its provider: add it only when the user says yes. A clean scan covers keys only. Look yourself for what else turns public with the repo:
+
+- **Internal references** in files and history: company-internal hostnames, internal URLs, ticket links.
+- **Saved AI sessions**: transcripts of coding-agent chats, in folders such as `.specstory/`, or in git refs outside the branches. Compare `git for-each-ref` with `git ls-remote origin`, and check the pre-push hooks and session tool settings for where the next push would send them. For a tool that should keep saving, suggest a separate private repo as its destination.
+- **Issues and pull requests**: their text, comments and edit history.
 
 Report each finding with its file, commit and, if validated, whether the key is live. Rotating a key and rewriting history are the user's decisions.
 
-**Done when** the scan ran clean, or every finding is in front of the user.
+**Done when** the scan ran and all three places were checked, with every finding in front of the user.
 
 ## 4. Interview
 
