@@ -1,8 +1,11 @@
-# Coding standards
+# GitHub and git
 
 ## GitHub account
 
-Every GitHub operation on this repo runs as the `saif-shines` account: `gh` commands, `git push` and `git fetch`. The machine's active `gh` account is a work account that cannot see this repo, and `git` borrows it through the `gh` credential helper. Prefix each command with the token:
+Every GitHub operation on this repo runs as the `saif-shines` account.
+
+- **`git push` and `git fetch`** go over SSH through the `github-personal` host alias in `~/.ssh/config`, which uses the `saif-shines` key. The remote is `git@github-personal:saif-shines/skills.git`; keep it that way, since an `https://` remote borrows the active `gh` account and the repo comes back "not found".
+- **`gh` commands** use the machine's active `gh` account, a work account that cannot see this repo. Prefix each one with the `saif-shines` token:
 
 ```sh
 export GH_TOKEN=$(gh auth token --user saif-shines); gh issue list -R saif-shines/skills
