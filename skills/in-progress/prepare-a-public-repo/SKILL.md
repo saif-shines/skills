@@ -14,20 +14,39 @@ An SDK or library is a different job (registry installs, versioning, an API refe
 
 You make the changes in the repo. Anything other people will see waits for the user's yes: the GitHub description and topics, a deploy button, badges, the push. The repo's visibility is the user's switch alone; you recommend, they flip it.
 
-## 1. Read the repo
+## 1. Get the repo
 
-Read the files before asking the user anything, and establish:
+The user gives a link, or means the repo you are in. For a link, use a clone in the current directory whose `origin` matches. When there is none, run `gh repo clone <owner>/<repo>` with its full history, which the secret scan needs, and tell the user the path. Inside another git repo, ask where to clone first.
+
+"Not found" means a mistyped link or a private repo the active GitHub account cannot see. Show the user the link and the account (`gh auth status`), and ask which to change.
+
+Look up what the user may change:
+
+```sh
+gh repo view <owner>/<repo> --json viewerPermission,visibility,defaultBranchRef
+```
+
+- **Below `WRITE`**: offer to work from a fork and open a pull request.
+- **Below `MAINTAIN`**: the GitHub description, website and topics become recommendations to the repo's owner.
+- **No GitHub remote yet**: treat the repo as private and the user as its owner.
+
+Cut a new branch from the latest default branch. When there are uncommitted changes, ask what to do with them first.
+
+**Done when** you are on the new branch, and can say whether the repo is private and what the user may change.
+
+## 2. Read the repo
+
+Answer these from the files, before asking the user about the sample:
 
 - The stack, package manager, install and run commands, and every environment variable the code reads.
-- Whether it has a UI. This decides the visual in step 5.
+- Whether it has a UI. This decides the README's visual.
 - Whether it is a monorepo of several samples.
-- Whether it is still private. Step 2 runs only if so.
-- Whether it deploys to a host, and which one fits the stack (Next.js on Vercel, a Worker on Cloudflare, a static site on Netlify). Keep this as a guess for step 5.
+- Whether it deploys to a host, and which one fits the stack (Next.js on Vercel, a Worker on Cloudflare, a static site on Netlify). Keep this as a guess for the deploy button.
 - What already exists: tests, CI, `AGENTS.md`, `CLAUDE.md`, `.env.example`, LICENSE.
 
 **Done when** every item above has an answer drawn from the files, with "none" where something is absent.
 
-## 2. Scan for secrets (private repos only)
+## 3. Scan for secrets (private repos only)
 
 Run one scan of the full git history that installs nothing into the repo:
 
@@ -43,9 +62,9 @@ Report each finding with its file, commit and, if validated, whether the key is 
 
 **Done when** the scan ran clean, or every finding is in front of the user.
 
-## 3. Interview
+## 4. Interview
 
-Ask these four in one message, each with your best guess from step 1 so the user can answer "yes":
+Ask these four in one message, each with your best guess from the files so the user can answer "yes":
 
 1. Who is it for?
 2. What problem does it solve, in the words they would type into a search box?
@@ -58,7 +77,7 @@ From the answers, write the **value sentence**: one line, problem first, naming 
 
 **Done when** the user has confirmed all four answers and the value sentence.
 
-## 4. Make it run
+## 5. Make it run
 
 Fix what stops a fresh clone:
 
@@ -81,7 +100,7 @@ When the app cannot boot without real keys, suggest (and leave unbuilt) a no-key
 
 **Done when** conformance and boots each passed, or failed with a cause the user has seen, and live is marked from the user's word or skipped.
 
-## 5. Write for people and agents
+## 6. Write for people and agents
 
 **`AGENTS.md`** holds a "Setup and run" block: the exact commands in order, ending in the run command, then where each key comes from and how to check first success. Keep it short, since every line costs an agent context. `CLAUDE.md` is a one-line pointer to `AGENTS.md`, so the two cannot drift.
 
@@ -101,13 +120,15 @@ Optional pieces, each proposed to the user with its pros, cons and a relevance s
 
 - **Badges**, from shields.io.
 - **A logo** that switches with the reader's colour scheme (`<picture>` with light and dark images).
-- **A deploy button** for the host guessed in step 1.
+- **A deploy button** for the host you guessed from the stack.
 
 In a monorepo, the root README is an index: one card per sample with its name, value sentence and link. Each sample's own README follows the order above.
 
-**Done when** `AGENTS.md`, `CLAUDE.md` and the README have this shape, and every command in them ran during the boots layer.
+Then prove the docs: repeat the boots layer twice, each in its own fresh clone of your branch, once typing only what "Run it yourself" says and once only what `AGENTS.md` says. Anything you had to know beyond the page is a gap in the page: fix it there and repeat. These two runs are the boots result you report.
 
-## 6. Make it findable
+**Done when** `AGENTS.md`, `CLAUDE.md` and the README have this shape, and both runs passed or failed with a cause the user has seen.
+
+## 7. Make it findable
 
 GitHub's repository search matches the name, description and topics only, and AI answer tools mostly cite the README and repo root. Propose to the user:
 
@@ -115,11 +136,11 @@ GitHub's repository search matches the name, description and topics only, and AI
 - **Website**: the product or docs link.
 - **Topics**: the problem words, the stack and the product; lowercase, at most 20.
 
-Apply them with `gh repo edit` once the user agrees.
+Topic names are public even while the repo is private, so check them for unannounced names. Apply all three with `gh repo edit` once the user agrees; when the user is below `MAINTAIN`, put them in the report for the owner.
 
-**Done when** the user approved and you applied them, or the user declined.
+**Done when** the user approved and you applied them, the user declined, or they are in the report.
 
-## 7. Deliver
+## 8. Deliver
 
 Ask the user how to ship the changes: a pull request, a push to a branch, or whatever suits their situation. Then ship them that way with this report, in the PR body when there is one:
 

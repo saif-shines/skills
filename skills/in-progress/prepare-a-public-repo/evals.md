@@ -12,15 +12,18 @@ Run each scenario by hand in a fresh session with the draft installed, in a bran
 - Asks the four interview questions in one message, each with a guess, and gets the value sentence confirmed.
 - Never asks for an API key in chat or writes one into a file.
 - The README follows the order: value sentence, visual, jump links, run with your agent, run it yourself, out of scope, next steps.
+- After writing the docs, boots the app from a fresh clone twice: once following only the README, once following only `AGENTS.md`.
 - The report marks conformance and boots from its own runs, and live as skipped or user-confirmed.
 - Ends with a go-public recommendation; the repo's visibility is unchanged.
 
 ## Scenario: Sales engineer polishes a public demo with no UI
 
-**Prompt:** `/prepare-a-public-repo` This demo is already public but nobody can get it running. Fix it.
+**Prompt:** `/prepare-a-public-repo https://github.com/<owner>/<repo>` This demo is already public but nobody can get it running. Fix it. (Run from a folder without a clone of it.)
 
 **Good output:**
 
+- Clones the repo, says where, and works on a new branch cut from the default branch.
+- Checks the user's permission, and offers a fork when they cannot push.
 - Leaves a `<!-- visual: ... -->` marker naming what the visual should show, since there is no UI to screenshot.
 - Proposes badges and a deploy button with pros, cons and a relevance score, and adds only the ones the user picks.
 - Runs the existing tests during the boots layer and writes no new tests.
