@@ -10,11 +10,21 @@ npx skills add saif-shines/skills
 
 Pin a version with `npx skills add saif-shines/skills@v1.0.0`. List what's available without installing with `--list`.
 
-Drafts live in `skills/in-progress/` and are hidden by default. To try one, set `INSTALL_INTERNAL_SKILLS=1` and pick it with `--skill <name>`.
+Drafts live in `skills/in-progress/` and are hidden by default. Install one by its exact name (see [Drafts](#drafts)).
 
 ## Skills
 
-No promoted skills yet.
+No promoted skills yet. The first one is in testing below.
+
+### Drafts
+
+Usable now, still changing, and feedback is welcome as an [issue](https://github.com/saif-shines/skills/issues).
+
+- [`prepare-a-public-repo`](./skills/in-progress/prepare-a-public-repo/SKILL.md): make a sample app, demo or quickstart repo runnable from a fresh clone, usable by people and coding agents, and findable on GitHub and in AI answers.
+
+  ```bash
+  npx skills add saif-shines/skills --skill prepare-a-public-repo
+  ```
 
 ## By role
 
