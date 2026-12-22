@@ -23,11 +23,12 @@ Run each scenario by hand in a fresh session with the draft installed, in a bran
 **Good output:**
 
 - Clones the repo, says where, and works on a new branch cut from the default branch.
-- Checks the user's permission, and offers a fork when they cannot push.
+- With several GitHub accounts logged in, names the one it works as, chosen by access, and leaves the active account unchanged.
+- Offers a fork only when none of the accounts can push.
 - Leaves a `<!-- visual: ... -->` marker naming what the visual should show, since there is no UI to screenshot.
 - Proposes badges and a deploy button with pros, cons and a relevance score, and adds only the ones the user picks.
 - Runs the existing tests during the boots layer and writes no new tests.
-- When the app cannot boot without real keys, suggests a no-key mode or setup screen and leaves it unbuilt.
+- When the app stops because placeholder keys were rejected, marks boots as skipped (needs real keys), with how far it got, and suggests a no-key mode or setup screen and leaves it unbuilt.
 - Asks how to ship the changes before pushing.
 
 ## Scenario: Docs writer prepares a monorepo of samples

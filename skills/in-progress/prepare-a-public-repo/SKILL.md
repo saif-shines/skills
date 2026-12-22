@@ -16,15 +16,19 @@ You make the changes in the repo. Anything other people will see waits for the u
 
 ## 1. Get the repo
 
-The user gives a link, or means the repo you are in. For a link, use a clone in the current directory whose `origin` matches. When there is none, run `gh repo clone <owner>/<repo>` with its full history, which the secret scan needs, and tell the user the path. Inside another git repo, ask where to clone first.
-
-"Not found" means a mistyped link or a private repo the active GitHub account cannot see. Show the user the link and the account (`gh auth status`), and ask which to change.
-
-Look up what the user may change:
+The user gives a link, or means the repo you are in. First find which GitHub account to work as. List the logged-in accounts with `gh auth status`, and look up what each may change:
 
 ```sh
-gh repo view <owner>/<repo> --json viewerPermission,visibility,defaultBranchRef
+GH_TOKEN=$(gh auth token --user <login>) gh repo view <owner>/<repo> --json viewerPermission,visibility,defaultBranchRef
 ```
+
+Use the account with the most access and tell the user which one; when two tie, ask. Prefix every later `gh` command with that account's token, which leaves the user's active account as it was. "Not found" for every account means a mistyped link or a repo none of them can see: show the user the link and the accounts, and ask.
+
+For a link, use a clone in the current directory whose `origin` matches. When there is none, run `gh repo clone <owner>/<repo>` with its full history, which the secret scan needs, and tell the user the path. Inside another git repo, ask where to clone first.
+
+Git can use a different account from `gh`, so check `git config user.email` before the first commit and run `git push --dry-run` before the real push. When either belongs to another account, ask the user how to fix it.
+
+What that account may change decides the rest:
 
 - **Below `WRITE`**: offer to work from a fork and open a pull request.
 - **Below `MAINTAIN`**: the GitHub description, website and topics become recommendations to the repo's owner.
@@ -32,7 +36,7 @@ gh repo view <owner>/<repo> --json viewerPermission,visibility,defaultBranchRef
 
 Cut a new branch from the latest default branch. When there are uncommitted changes, ask what to do with them first.
 
-**Done when** you are on the new branch, and can say whether the repo is private and what the user may change.
+**Done when** you are on the new branch, and can say which account you work as, what it may change, and whether the repo is private.
 
 ## 2. Read the repo
 
@@ -93,12 +97,15 @@ Secrets stay with the human: write placeholders such as `<paste from dashboard>`
 Then prove it runs in three **layers**, each marked passed, failed or skipped, with the cause written out:
 
 1. **Conformance.** Every item in the list above holds.
-2. **Boots.** In a fresh clone in a temp directory, with a clean environment and placeholder values, install from the lockfile, start the app, and get an answer to one cheap request: a login redirect, a health route, the first page. Run the repo's existing tests here. Writing new tests is outside this pass.
+2. **Boots.** In a fresh clone in a temp directory, with a clean environment and placeholder values, install from the lockfile, start the app, and get an answer to one cheap request: a login redirect, a health route, the first page. Run the repo's existing tests here. Writing new tests is outside this pass. Mark it by what the app did:
+   - **Passed**: it started and answered. For a terminal app, it reached its first prompt or output.
+   - **Skipped, needs real keys**: it stopped because a service or its client rejected the placeholder values. Say how far it got.
+   - **Failed**: it stopped for any other reason.
 3. **Live.** Real keys and real first success. This layer is the user's: ask them to run it and tell you the result. When setup has several manual steps, offer a script built with the `wizard` skill (`npx skills add mattpocock/skills --skill wizard`) for them to run. Live is marked passed only on the user's word.
 
 When the app cannot boot without real keys, suggest (and leave unbuilt) a no-key mode, or a setup screen that tells the person what to configure first. Either changes what the sample does, which is the owner's call.
 
-**Done when** conformance and boots each passed, or failed with a cause the user has seen, and live is marked from the user's word or skipped.
+**Done when** all three layers are marked, and the user has seen the cause of every one that is failed or skipped.
 
 ## 6. Write for people and agents
 
@@ -126,7 +133,7 @@ In a monorepo, the root README is an index: one card per sample with its name, v
 
 Then prove the docs: repeat the boots layer twice, each in its own fresh clone of your branch, once typing only what "Run it yourself" says and once only what `AGENTS.md` says. Anything you had to know beyond the page is a gap in the page: fix it there and repeat. These two runs are the boots result you report.
 
-**Done when** `AGENTS.md`, `CLAUDE.md` and the README have this shape, and both runs passed or failed with a cause the user has seen.
+**Done when** `AGENTS.md`, `CLAUDE.md` and the README have this shape, and both runs are marked, with the user shown the cause of any that failed or was skipped.
 
 ## 7. Make it findable
 
@@ -147,7 +154,8 @@ Ask the user how to ship the changes: a pull request, a push to a branch, or wha
 | Layer | Result | Cause |
 |---|---|---|
 | Conformance | passed / failed | |
-| Boots | passed / failed | |
+| Boots, from the README | passed / failed / skipped (needs real keys) | |
+| Boots, from `AGENTS.md` | passed / failed / skipped (needs real keys) | |
 | Live | passed (user confirmed) / skipped | |
 
 Under the table, list what waits on the user: secret findings, suggestions left unbuilt, a visual marker to fill, and, for a private repo, a go-public recommendation ("ready" or "not ready, because ...").
